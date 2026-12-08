@@ -1,0 +1,851 @@
+-------------------- Log Start | Mon Nov 23 18:57:29 2026 --------------------
+platform: Linux-5.16.17-sun50iw9-aarch64-with-glibc2.31
+data_path: /home/biqu/printer_data
+is_default_data_path: False
+config_file: /home/biqu/printer_data/config/moonraker.conf
+backup_config: /home/biqu/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: 42b9fc81539148c7ad7aba9c3abbb278
+unix_socket_path: /home/biqu/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.11.0-4-gb559b9a
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker
+modified_files: []
+unofficial_components: []
+log_file: /home/biqu/printer_data/logs/moonraker.log
+python_version: 3.9.2 (default, May 14 2026, 03:00:00)  [GCC 10.2.1 20210110]
+launch_args: /home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/moonraker.py -d /home/biqu/printer_data
+msgspec_enabled: True
+uvloop_enabled: True
+
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/biqu/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	192.168.0.0/16
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FC00::/7
+	FE80::/10
+	::1/128
+cors_domains = 
+	*.lan
+	*.local
+	*://localhost
+	*://localhost:*
+	*://my.mainsail.xyz
+	*://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager timelapse]
+type = git_repo
+primary_branch = main
+path = ~/moonraker-timelapse
+origin = https://github.com/mainsail-crew/moonraker-timelapse.git
+managed_services = klipper moonraker
+
+[update_manager mainsail]
+path = /home/biqu/mainsail
+repo = mainsail-crew/mainsail
+channel = stable
+type = web
+persistent_files = 
+	config.json
+
+[update_manager mainsail-config]
+managed_services = klipper
+origin = https://github.com/mainsail-crew/mainsail-config.git
+path = /home/biqu/mainsail-config
+primary_branch = master
+type = git_repo
+
+[update_manager fluidd]
+path = /home/biqu/fluidd
+repo = fluidd-core/fluidd
+channel = stable
+type = web
+persistent_files = 
+	config.json
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+primary_branch = v5
+managed_services = crowsnest
+system_dependencies = system-dependencies.json
+virtualenv = ~/crowsnest-env
+requirements = requirements.txt
+
+#################################################################
+All Configuration Files:
+/home/biqu/printer_data/config/moonraker.conf
+#################################################################
+Loading Sqlite database provider. Sqlite Version: 3.34.1
+Unsafe Shutdown Count: 24
+
+System Info:
+
+***python***
+  version: (3, 9, 2, 'final', 0)
+  version_string: 3.9.2 (default, May 14 2026, 03:00:00)  [GCC 10.2.1 20210110]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 64bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 
+  hardware_desc: 
+  model: 
+  total_memory: 1010636
+  memory_units: kB
+
+***sd_info***
+
+***distribution***
+  name: Debian GNU/Linux 11 (bullseye)
+  id: debian
+  version: 11
+  version_parts: {'major': '11', 'minor': '', 'build_number': ''}
+  like: 
+  codename: bullseye
+  release_info: {}
+  kernel_version: 5.16.17-sun50iw9
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+Module libcamera unavailable, import failed
+
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['-.mount', 'system.slice', 'sysinit.target', 'network-online.target']
+**After=['-.mount', 'basic.target', 'system.slice', 'sysinit.target', 'network-online.target', 'systemd-journald.socket']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/biqu/printer_data/systemd/moonraker.env
+**ExecStart=/home/biqu/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/biqu/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=biqu
+
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount']
+**After=['sysinit.target', 'network-online.target', '-.mount', 'basic.target', 'system.slice', 'systemd-journald.socket']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/biqu/printer_data/systemd/klipper.env
+**ExecStart=/home/biqu/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/biqu/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=biqu
+Git Repo moonraker: Warnings detected:
+  Repo has untracked source files: ['moonraker/components/timelapse.py']
+Git Repo klipper: Warnings detected:
+  Repo has untracked source files: ['klippy/extras/gcode_shell_command.py', 'klippy/extras/probe_pressure.py', 'klippy/extras/z_offset_calibration.py']
+Git Repo timelapse: No warnings detected
+Git Repo mainsail-config: No warnings detected
+Git Repo crowsnest: No warnings detected
+Klipper Version: v0.13.0-827-g29d4ec2d-dirty
+2026-11-23 18:57:29,695 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.1.77
+2026-11-23 18:57:29,724 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------fe27daeb1bd38285
+2026-11-23 18:57:30,365 [application.py:post()] - Processing Uploaded File: Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 18:57:31,159 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-11-23 18:57:31,413 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-m587ekj2.json) successfully finished
+2026-11-23 18:57:31,417 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 18:57:31,462 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1741.72ms
+2026-11-23 18:57:31,706 [job_state.py:_send_job_event()] - Job Started: Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 18:59:41,687 [klippy_connection.py:_process_status_update()] - Klippy has shutdown
+2026-11-23 18:59:41,695 [proc_stats.py:_handle_shutdown()] - 
+Moonraker System Usage Statistics:
+System Time: 1795460352.140845, Usage: 1.47%, Memory: 50388 kB
+System Time: 1795460353.146451, Usage: 1.54%, Memory: 50388 kB
+System Time: 1795460354.146955, Usage: 2.23%, Memory: 50388 kB
+System Time: 1795460355.147900, Usage: 2.18%, Memory: 50388 kB
+System Time: 1795460356.147617, Usage: 2.33%, Memory: 50388 kB
+System Time: 1795460357.149120, Usage: 2.07%, Memory: 50388 kB
+System Time: 1795460358.150690, Usage: 2.34%, Memory: 50388 kB
+System Time: 1795460359.150542, Usage: 2.3%, Memory: 50388 kB
+System Time: 1795460360.151224, Usage: 2.43%, Memory: 50388 kB
+System Time: 1795460361.153065, Usage: 4.2%, Memory: 50388 kB
+System Time: 1795460362.153817, Usage: 2.51%, Memory: 50388 kB
+System Time: 1795460363.154324, Usage: 2.22%, Memory: 50388 kB
+System Time: 1795460364.148991, Usage: 1.98%, Memory: 50388 kB
+System Time: 1795460365.148845, Usage: 1.27%, Memory: 50388 kB
+System Time: 1795460366.149170, Usage: 1.32%, Memory: 50388 kB
+System Time: 1795460367.148670, Usage: 1.19%, Memory: 50388 kB
+System Time: 1795460368.156010, Usage: 1.53%, Memory: 50388 kB
+System Time: 1795460369.150540, Usage: 1.9%, Memory: 50392 kB
+System Time: 1795460370.150903, Usage: 1.23%, Memory: 50392 kB
+System Time: 1795460371.156676, Usage: 2.59%, Memory: 50392 kB
+System Time: 1795460372.151253, Usage: 1.81%, Memory: 50392 kB
+System Time: 1795460373.152210, Usage: 1.2%, Memory: 50392 kB
+System Time: 1795460374.157371, Usage: 1.56%, Memory: 50392 kB
+System Time: 1795460375.153588, Usage: 1.75%, Memory: 50392 kB
+System Time: 1795460376.157668, Usage: 1.29%, Memory: 50392 kB
+System Time: 1795460377.160004, Usage: 1.85%, Memory: 50392 kB
+System Time: 1795460378.160056, Usage: 2.0%, Memory: 50392 kB
+System Time: 1795460379.161411, Usage: 1.97%, Memory: 50392 kB
+System Time: 1795460380.162383, Usage: 2.04%, Memory: 50392 kB
+System Time: 1795460381.163772, Usage: 3.46%, Memory: 50392 kB
+CPU Temperature: 51.335
+2026-11-23 18:59:52,385 [application.py:log_request()] - 101 GET /websocket (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 7.38ms
+2026-11-23 18:59:52,386 [websockets.py:open()] - Websocket Opened: ID: 281472967112112, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15 BBL-Slicer/v01.10.01.50 (dark) BBL-Language/en, Host Name: 192.168.1.46
+2026-11-23 18:59:52,395 [websockets.py:_handle_identify()] - Websocket 281472967112112 Client Identified - Name: mainsail, Version: 2.19.0, Type: web
+2026-11-23 19:00:03,869 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 19:00:05,132 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 19:00:11,199 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 19:00:11,210 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 19:00:11,216 [klippy_connection.py:_check_ready()] - 
+Can not update MCU 'extra_mcu' config as it is shutdown
+Once the underlying issue is corrected, use the
+"FIRMWARE_RESTART" command to reset the firmware, reload the
+config, and restart the host software.
+Error configuring printer
+
+2026-11-23 19:00:15,899 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 19:00:15,916 [common.py:build_error()] - JSON-RPC Request Error - Requested Method: printer.info, Code: 503, Message: Klippy Host not connected
+2026-11-23 19:00:17,192 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 19:00:23,654 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 19:00:23,657 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 19:00:23,906 [job_state.py:_handle_started()] - Job state initialized: standby
+2026-11-23 19:00:24,189 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-11-23 19:00:24,679 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor mcu_temp', 'temperature_sensor Host_temp', 'temperature_sensor Toolhead_Temp', 'temperature_fan CPUfan', 'extruder']
+2026-11-23 19:08:38,048 [application.py:log_request()] - 101 GET /websocket (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 4.37ms
+2026-11-23 19:08:38,050 [websockets.py:open()] - Websocket Opened: ID: 281472977324928, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0, Host Name: 192.168.1.46
+2026-11-23 19:08:38,058 [websockets.py:_handle_identify()] - Websocket 281472977324928 Client Identified - Name: mainsail, Version: 2.19.0, Type: web
+2026-11-23 19:18:55,870 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=----geckoformboundaryb4cf427a3eb7b74de07a963f5ecce129
+2026-11-23 19:18:55,930 [application.py:post()] - Processing Uploaded File: Macro.cfg
+2026-11-23 19:18:55,957 [application.py:log_request()] - 201 POST /server/files/upload (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 91.90ms
+2026-11-23 19:18:56,824 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 19:18:58,087 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 19:19:03,715 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 19:19:03,718 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 19:19:03,967 [job_state.py:_handle_started()] - Job state initialized: standby
+2026-11-23 19:19:04,233 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-11-23 19:19:04,992 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor mcu_temp', 'temperature_sensor Host_temp', 'temperature_sensor Toolhead_Temp', 'temperature_fan CPUfan', 'extruder']
+2026-11-23 19:19:14,075 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------db46d680550be8a9
+2026-11-23 19:19:14,574 [application.py:post()] - Processing Uploaded File: Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 19:19:15,331 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-11-23 19:19:15,575 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-a7xnuabd.json) successfully finished
+2026-11-23 19:19:15,580 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 19:19:15,582 [file_manager.py:_check_action()] - 
+Inotify action mismatch:
+Expected action: create_file, Inotify action: modify_file
+Requested path: /home/biqu/printer_data/gcodes/Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+Inotify path: /home/biqu/printer_data/gcodes/Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+Is move/copy: False
+2026-11-23 19:19:15,634 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1562.40ms
+2026-11-23 19:19:15,762 [job_state.py:_send_job_event()] - Job Started: Untitled-359432b3e219c108_PLA_0.2_19m16s.gcode
+2026-11-23 19:20:41,803 [klippy_apis.py:pause_print()] - Requesting job pause...
+2026-11-23 19:21:13,352 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:21:17,888 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:21:30,522 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:21:32,055 [klippy_apis.py:resume_print()] - Requesting job resume...
+2026-11-23 19:21:32,979 [klippy_apis.py:pause_print()] - Requesting job pause...
+2026-11-23 19:21:39,180 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:21:40,044 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:21:40,245 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 19:34:01,602 [application.py:log_request()] - 101 GET /websocket (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 8.85ms
+2026-11-23 19:34:01,604 [websockets.py:open()] - Websocket Opened: ID: 281472966723472, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0, Host Name: 192.168.1.46
+2026-11-23 19:34:01,614 [websockets.py:_handle_identify()] - Websocket 281472966723472 Client Identified - Name: mainsail, Version: 2.19.0, Type: web
+2026-11-23 20:07:13,976 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=----geckoformboundary4a0fcd5a02337ff8ec84fe153389f1d0
+2026-11-23 20:07:14,036 [application.py:post()] - Processing Uploaded File: Macro.cfg
+2026-11-23 20:07:14,064 [application.py:log_request()] - 201 POST /server/files/upload (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 93.54ms
+2026-11-23 20:07:20,446 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=----geckoformboundaryb4bd8d3448a0ceefa7a7e5887acbaf1c
+2026-11-23 20:07:20,483 [application.py:post()] - Processing Uploaded File: Macro.cfg
+2026-11-23 20:07:20,504 [application.py:log_request()] - 201 POST /server/files/upload (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 59.90ms
+2026-11-23 20:17:59,125 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=----geckoformboundary35cfa6e535f9dd4aac4d1c126e068132
+2026-11-23 20:17:59,149 [application.py:post()] - Processing Uploaded File: Macro.cfg
+2026-11-23 20:17:59,161 [application.py:log_request()] - 201 POST /server/files/upload (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 38.30ms
+2026-11-23 20:18:12,668 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-11-23 20:18:31,398 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 20:18:32,973 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 20:18:40,398 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 20:18:40,407 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 20:18:40,650 [job_state.py:_handle_started()] - Job state initialized: standby
+2026-11-23 20:18:41,039 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-11-23 20:18:41,668 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor mcu_temp', 'temperature_sensor Host_temp', 'temperature_sensor Toolhead_Temp', 'temperature_fan CPUfan', 'extruder']
+2026-11-23 20:18:54,547 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=----geckoformboundarya405b4aac8402ff23cd7cad99d1e1791
+2026-11-23 20:18:54,591 [application.py:post()] - Processing Uploaded File: Macro.cfg
+2026-11-23 20:18:54,613 [application.py:log_request()] - 201 POST /server/files/upload (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 70.27ms
+2026-11-23 20:18:55,497 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 20:18:56,767 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 20:19:02,460 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 20:19:02,462 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 20:19:02,711 [job_state.py:_handle_started()] - Job state initialized: standby
+2026-11-23 20:19:02,976 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-11-23 20:19:03,987 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor mcu_temp', 'temperature_sensor Host_temp', 'temperature_sensor Toolhead_Temp', 'temperature_fan CPUfan', 'extruder']
+2026-11-23 20:21:05,459 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------b71d4b470ada1d67
+2026-11-23 20:21:05,953 [application.py:post()] - Processing Uploaded File: Untitled-359432b3e219c108_PLA_0.2_19m14s.gcode
+2026-11-23 20:21:06,737 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-11-23 20:21:06,979 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-gtxtdait.json) successfully finished
+2026-11-23 20:21:06,985 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Untitled-359432b3e219c108_PLA_0.2_19m14s.gcode
+2026-11-23 20:21:07,040 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1585.37ms
+2026-11-23 20:21:07,135 [job_state.py:_send_job_event()] - Job Started: Untitled-359432b3e219c108_PLA_0.2_19m14s.gcode
+2026-11-23 20:43:34,714 [websockets.py:write_to_socket()] - Websocket closed while writing: 281472967112112
+2026-11-23 20:43:38,974 [websockets.py:write_to_socket()] - Websocket closed while writing: 281472977324928
+2026-11-23 20:43:39,503 [websockets.py:on_close()] - Websocket Closed: ID: 281472967112112 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.01
+2026-11-23 20:43:42,215 [websockets.py:write_to_socket()] - Websocket closed while writing: 281472966723472
+2026-11-23 20:43:43,952 [websockets.py:on_close()] - Websocket Closed: ID: 281472977324928 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.00
+2026-11-23 20:43:47,212 [websockets.py:on_close()] - Websocket Closed: ID: 281472966723472 Close Code: None, Close Reason: None, Pong Time Elapsed: 25.00
+2026-11-23 21:07:57,458 [server.py:_handle_term_signal()] - Exiting with signal SIGTERM
+2026-11-23 21:07:57,514 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-11-23 21:07:57,879 [server.py:main()] - Server Shutdown
+-------------------- Log Start | Mon Nov 23 21:08:03 2026 --------------------
+platform: Linux-5.16.17-sun50iw9-aarch64-with-glibc2.31
+data_path: /home/biqu/printer_data
+is_default_data_path: False
+config_file: /home/biqu/printer_data/config/moonraker.conf
+backup_config: /home/biqu/printer_data/config/.moonraker.conf.bkp
+startup_warnings: []
+verbose: False
+debug: False
+asyncio_debug: False
+is_backup_config: False
+is_python_package: False
+instance_uuid: 42b9fc81539148c7ad7aba9c3abbb278
+unix_socket_path: /home/biqu/printer_data/comms/moonraker.sock
+structured_logging: False
+software_version: v0.11.0-4-gb559b9a
+git_branch: master
+git_remote: origin
+git_repo_url: https://github.com/Arksine/moonraker
+modified_files: []
+unofficial_components: []
+log_file: /home/biqu/printer_data/logs/moonraker.log
+python_version: 3.9.2 (default, May 14 2026, 03:00:00)  [GCC 10.2.1 20210110]
+launch_args: /home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/moonraker.py -d /home/biqu/printer_data
+msgspec_enabled: True
+uvloop_enabled: True
+2026-11-23 21:08:03,855 [confighelper.py:read_file()] - Configuration File '/home/biqu/printer_data/config/moonraker.conf' parsed, total size: 1590 B
+2026-11-23 21:08:03,857 [server.py:add_log_rollover_item()] - 
+#################### Moonraker Configuration ####################
+
+[server]
+host = 0.0.0.0
+port = 7125
+klippy_uds_address = /home/biqu/printer_data/comms/klippy.sock
+
+[authorization]
+trusted_clients = 
+	192.168.0.0/16
+	10.0.0.0/8
+	127.0.0.0/8
+	169.254.0.0/16
+	172.16.0.0/12
+	192.168.0.0/16
+	FC00::/7
+	FE80::/10
+	::1/128
+cors_domains = 
+	*.lan
+	*.local
+	*://localhost
+	*://localhost:*
+	*://my.mainsail.xyz
+	*://app.fluidd.xyz
+
+[octoprint_compat]
+
+[history]
+
+[update_manager]
+channel = dev
+refresh_interval = 168
+
+[update_manager timelapse]
+type = git_repo
+primary_branch = main
+path = ~/moonraker-timelapse
+origin = https://github.com/mainsail-crew/moonraker-timelapse.git
+managed_services = klipper moonraker
+
+[update_manager mainsail]
+path = /home/biqu/mainsail
+repo = mainsail-crew/mainsail
+channel = stable
+type = web
+persistent_files = 
+	config.json
+
+[update_manager mainsail-config]
+managed_services = klipper
+origin = https://github.com/mainsail-crew/mainsail-config.git
+path = /home/biqu/mainsail-config
+primary_branch = master
+type = git_repo
+
+[update_manager fluidd]
+path = /home/biqu/fluidd
+repo = fluidd-core/fluidd
+channel = stable
+type = web
+persistent_files = 
+	config.json
+
+[update_manager crowsnest]
+type = git_repo
+path = ~/crowsnest
+origin = https://github.com/mainsail-crew/crowsnest.git
+primary_branch = v5
+managed_services = crowsnest
+system_dependencies = system-dependencies.json
+virtualenv = ~/crowsnest-env
+requirements = requirements.txt
+
+#################################################################
+All Configuration Files:
+/home/biqu/printer_data/config/moonraker.conf
+#################################################################
+2026-11-23 21:08:04,200 [server.py:load_component()] - Component (secrets) loaded
+2026-11-23 21:08:04,221 [server.py:load_component()] - Component (template) loaded
+2026-11-23 21:08:04,243 [server.py:load_component()] - Component (klippy_connection) loaded
+2026-11-23 21:08:05,674 [application.py:__init__()] - Detected Tornado Version 6.5.8
+2026-11-23 21:08:05,683 [server.py:load_component()] - Component (application) loaded
+2026-11-23 21:08:05,756 [server.py:load_component()] - Component (websockets) loaded
+2026-11-23 21:08:05,938 [server.py:add_log_rollover_item()] - Loading Sqlite database provider. Sqlite Version: 3.34.1
+2026-11-23 21:08:05,948 [server.py:add_log_rollover_item()] - Unsafe Shutdown Count: 24
+2026-11-23 21:08:05,960 [server.py:load_component()] - Component (database) loaded
+2026-11-23 21:08:06,371 [server.py:load_component()] - Component (dbus_manager) loaded
+2026-11-23 21:08:06,445 [file_manager.py:__init__()] - Using File System Observer: inotify
+2026-11-23 21:08:06,529 [server.py:load_component()] - Component (file_manager) loaded
+2026-11-23 21:08:06,612 [database.py:register_table()] - Found registered table authorized_users
+2026-11-23 21:08:06,620 [authorization.py:__init__()] - Authorization Configuration Loaded
+Trusted Clients:
+192.168.0.0/16
+10.0.0.0/8
+127.0.0.0/8
+169.254.0.0/16
+172.16.0.0/12
+192.168.0.0/16
+fc00::/7
+fe80::/10
+::1/128
+CORS Domains:
+.*\.lan
+.*\.local
+.*://localhost
+.*://localhost:.*
+.*://my\.mainsail\.xyz
+.*://app\.fluidd\.xyz
+2026-11-23 21:08:06,637 [server.py:load_component()] - Component (authorization) loaded
+2026-11-23 21:08:06,652 [server.py:load_component()] - Component (klippy_apis) loaded
+2026-11-23 21:08:07,150 [server.py:add_log_rollover_item()] - 
+System Info:
+
+***python***
+  version: (3, 9, 2, 'final', 0)
+  version_string: 3.9.2 (default, May 14 2026, 03:00:00)  [GCC 10.2.1 20210110]
+
+***cpu_info***
+  cpu_count: 4
+  bits: 64bit
+  processor: aarch64
+  cpu_desc: 
+  serial_number: 
+  hardware_desc: 
+  model: 
+  total_memory: 1010636
+  memory_units: kB
+
+***sd_info***
+
+***distribution***
+  name: Debian GNU/Linux 11 (bullseye)
+  id: debian
+  version: 11
+  version_parts: {'major': '11', 'minor': '', 'build_number': ''}
+  like: 
+  codename: bullseye
+  release_info: {}
+  kernel_version: 5.16.17-sun50iw9
+
+***virtualization***
+  virt_type: none
+  virt_identifier: none
+
+***network***
+
+***canbus***
+
+***Allowed Services***
+  klipper_mcu
+  webcamd
+  MoonCord
+  KlipperScreen
+  moonraker-telegram-bot
+  moonraker-obico
+  sonar
+  crowsnest
+  octoeverywhere
+  ratos-configurator
+2026-11-23 21:08:07,157 [server.py:load_component()] - Component (shell_command) loaded
+2026-11-23 21:08:07,158 [machine.py:__init__()] - Using System Provider: systemd_dbus
+2026-11-23 21:08:07,185 [server.py:add_log_rollover_item()] - Module libcamera unavailable, import failed
+2026-11-23 21:08:07,186 [server.py:load_component()] - Component (machine) loaded
+2026-11-23 21:08:07,198 [server.py:load_component()] - Component (data_store) loaded
+2026-11-23 21:08:07,205 [proc_stats.py:__init__()] - Unable to find 'vcgencmd', throttle checking disabled
+2026-11-23 21:08:07,209 [proc_stats.py:_get_cpu_thermal_file()] - Monitoring temperature for Raspberry Pi CPU
+2026-11-23 21:08:07,213 [server.py:load_component()] - Component (proc_stats) loaded
+2026-11-23 21:08:07,219 [server.py:load_component()] - Component (job_state) loaded
+2026-11-23 21:08:07,232 [server.py:load_component()] - Component (job_queue) loaded
+2026-11-23 21:08:07,241 [database.py:register_table()] - Found registered table job_history
+2026-11-23 21:08:07,242 [database.py:register_table()] - Found registered table job_totals
+2026-11-23 21:08:07,250 [server.py:load_component()] - Component (history) loaded
+2026-11-23 21:08:07,269 [server.py:load_component()] - Component (http_client) loaded
+2026-11-23 21:08:07,284 [server.py:load_component()] - Component (announcements) loaded
+2026-11-23 21:08:07,295 [server.py:load_component()] - Component (webcam) loaded
+2026-11-23 21:08:07,303 [server.py:load_component()] - Component (extensions) loaded
+2026-11-23 21:08:07,446 [base_deploy.py:log_info()] - Git Repo moonraker: Detected virtualenv: /home/biqu/moonraker-env
+2026-11-23 21:08:07,459 [base_deploy.py:log_info()] - Git Repo klipper: Detected virtualenv: /home/biqu/klippy-env
+2026-11-23 21:08:07,476 [base_deploy.py:log_info()] - Web Client mainsail: Configured persistent files: ['config.json']
+2026-11-23 21:08:07,486 [base_deploy.py:log_info()] - Web Client fluidd: Configured persistent files: ['config.json']
+2026-11-23 21:08:07,499 [base_deploy.py:log_info()] - Git Repo crowsnest: Detected virtualenv: /home/biqu/crowsnest-env
+2026-11-23 21:08:07,531 [server.py:load_component()] - Component (update_manager) loaded
+2026-11-23 21:08:07,552 [server.py:load_component()] - Component (octoprint_compat) loaded
+2026-11-23 21:08:07,553 [server.py:_initialize_component()] - Performing Component Post Init: [database]
+2026-11-23 21:08:07,572 [server.py:_initialize_component()] - Performing Component Post Init: [dbus_manager]
+2026-11-23 21:08:07,846 [server.py:_initialize_component()] - Performing Component Post Init: [authorization]
+2026-11-23 21:08:07,850 [server.py:_initialize_component()] - Performing Component Post Init: [machine]
+2026-11-23 21:08:07,853 [machine.py:validation_init()] - Installation version in database up to date
+2026-11-23 21:08:08,228 [machine.py:check_virt_status()] - No Virtualization Detected
+2026-11-23 21:08:08,255 [machine.py:_find_public_ip()] - Detected Local IP: 192.168.1.46
+2026-11-23 21:08:08,259 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.1.46
+2026-11-23 21:08:08,344 [server.py:add_log_rollover_item()] - 
+Systemd unit moonraker.service:
+unit_name: moonraker.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['-.mount', 'network-online.target', 'sysinit.target', 'system.slice']
+**After=['basic.target', '-.mount', 'network-online.target', 'sysinit.target', 'system.slice', 'systemd-journald.socket']
+**SupplementaryGroups=['moonraker-admin']
+**EnvironmentFiles=/home/biqu/printer_data/systemd/moonraker.env
+**ExecStart=/home/biqu/moonraker-env/bin/python $MOONRAKER_ARGS
+**WorkingDirectory=/home/biqu/moonraker
+**FragmentPath=/etc/systemd/system/moonraker.service
+**Description=API Server for Klipper SV1
+**User=biqu
+2026-11-23 21:08:08,345 [server.py:_initialize_component()] - Performing Component Post Init: [proc_stats]
+2026-11-23 21:08:08,345 [server.py:_initialize_component()] - Performing Component Post Init: [history]
+2026-11-23 21:08:08,361 [server.py:_initialize_component()] - Performing Component Post Init: [announcements]
+2026-11-23 21:08:08,390 [server.py:_initialize_component()] - Performing Component Post Init: [webcam]
+2026-11-23 21:08:08,391 [webcam.py:_set_default_host_ip()] - Default public webcam address set: http://192.168.1.46
+2026-11-23 21:08:08,403 [server.py:_initialize_component()] - Performing Component Post Init: [klippy_connection]
+2026-11-23 21:08:08,403 [server.py:add_log_rollover_item()] - 
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['sysinit.target', 'system.slice', '-.mount']
+**After=['sysinit.target', 'network-online.target', '-.mount', 'basic.target', 'system.slice', 'systemd-journald.socket']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/biqu/printer_data/systemd/klipper.env
+**ExecStart=/home/biqu/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/biqu/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=biqu
+2026-11-23 21:08:08,404 [server.py:_initialize_component()] - Performing Component Post Init: [update_manager]
+2026-11-23 21:08:08,606 [iostream.py:_do_ssl_handshake()] - SSL Error on 17 ('185.199.109.153', 443): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:08,768 [base_deploy.py:log_info()] - PackageDeploy: PackageKit Provider Configured
+2026-11-23 21:08:08,772 [base_deploy.py:log_info()] - Git Repo moonraker: Pip Version: 25.2, Python Version: 3.9
+Last checked on 2026-10-10 12:42:29.073426+00:00
+2026-11-23 21:08:08,922 [extensions.py:start_unix_server()] - Creating Unix Domain Socket at '/home/biqu/printer_data/comms/moonraker.sock'
+2026-11-23 21:08:08,925 [server.py:start_server()] - Starting Moonraker on (0.0.0.0, 7125), Hostname: debian
+2026-11-23 21:08:08,927 [application.py:listen()] - SSL Certificate/Key not configured, aborting HTTPS Server startup
+2026-11-23 21:08:09,217 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8001::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:09,831 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8002::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:10,445 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8003::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:11,059 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8000::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:11,064 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'moonraker': [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:11,158 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8001::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:11,794 [iostream.py:_do_ssl_handshake()] - SSL Error on 19 ('2606:50c0:8002::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:12,212 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-11-23 21:08:12,336 [server.py:add_log_rollover_item()] - 
+Systemd unit klipper.service:
+unit_name: klipper.service
+is_default: True
+manager: systemd
+Properties:
+**Requires=['-.mount', 'system.slice', 'sysinit.target']
+**After=['network-online.target', 'systemd-journald.socket', 'system.slice', 'basic.target', 'sysinit.target', '-.mount']
+**SupplementaryGroups=[]
+**EnvironmentFiles=/home/biqu/printer_data/systemd/klipper.env
+**ExecStart=/home/biqu/klippy-env/bin/python $KLIPPER_ARGS
+**WorkingDirectory=/home/biqu/klipper
+**FragmentPath=/etc/systemd/system/klipper.service
+**Description=Klipper 3D Printer Firmware SV1
+**User=biqu
+2026-11-23 21:08:12,408 [iostream.py:_do_ssl_handshake()] - SSL Error on 21 ('2606:50c0:8003::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:12,717 [base_deploy.py:log_info()] - PackageKit: Detected 0 package updates:
+
+2026-11-23 21:08:12,902 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker status --porcelain -b) successfully finished
+2026-11-23 21:08:12,930 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker branch --list --no-color) successfully finished
+2026-11-23 21:08:12,981 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker remote get-url origin) successfully finished
+2026-11-23 21:08:13,033 [iostream.py:_do_ssl_handshake()] - SSL Error on 21 ('2606:50c0:8000::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:13,658 [iostream.py:_do_ssl_handshake()] - SSL Error on 21 ('2606:50c0:8001::153', 443, 0, 0): [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:13,661 [announcements.py:_fetch_moonlight()] - Failed to update subscription 'klipper': [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate is not yet valid (_ssl.c:1137)
+2026-11-23 21:08:14,142 [server.py:add_log_rollover_item()] - Klipper Version: v0.13.0-827-g29d4ec2d-dirty
+2026-11-23 21:08:14,498 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker fetch origin --prune --progress) successfully finished
+2026-11-23 21:08:14,529 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker merge-base --is-ancestor HEAD origin/master) successfully finished
+2026-11-23 21:08:14,557 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker rev-parse HEAD) successfully finished
+2026-11-23 21:08:14,591 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker describe --always --tags --long --dirty --abbrev=8) successfully finished
+2026-11-23 21:08:14,617 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker rev-parse origin/master) successfully finished
+2026-11-23 21:08:14,648 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker describe origin/master --always --tags --long --abbrev=8) successfully finished
+2026-11-23 21:08:14,678 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker rev-list HEAD..73e8d797660c157ba5740820bef4238c5537e731 --count) successfully finished
+2026-11-23 21:08:14,709 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker log b559b9a81161f958a43c2f527b6ad96f73310d5d..origin/master --format="sha:%H%x1Dauthor:%an%x1Ddate:%ct%x1Dsubject:%s%x1Dmessage:%b%x1E" --max-count=100) successfully finished
+2026-11-23 21:08:14,836 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/master --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2026-11-23 21:08:14,838 [git_deploy.py:log_repo_info()] - Git Repo moonraker Detected:
+Owner: Arksine
+Repository Name: moonraker
+Path: /home/biqu/moonraker
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Arksine/moonraker
+Recovery URL: https://github.com/Arksine/moonraker
+Current Commit SHA: b559b9a81161f958a43c2f527b6ad96f73310d5d
+Upstream Commit SHA: 73e8d797660c157ba5740820bef4238c5537e731
+Current Version: v0.11.0-4-gb559b9a8
+Upstream Version: v0.11.0-11-g73e8d797
+Rollback Commit: 9e676eba6b02661a4dfa3ec6e7ac3f3504498e6d
+Rollback Branch: master
+Rollback Version: v0.11.0-3-g9e676eba
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 7
+Diverged: False
+Pinned Commit: None
+Repo Warnings:
+  Repo has untracked source files: ['moonraker/components/timelapse.py']
+2026-11-23 21:08:14,838 [base_deploy.py:log_info()] - Git Repo moonraker: Channel: dev
+2026-11-23 21:08:14,838 [base_deploy.py:log_info()] - Git Repo moonraker: Validity check for git repo passed
+2026-11-23 21:08:14,903 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper status --porcelain -b) successfully finished
+2026-11-23 21:08:14,930 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper branch --list --no-color) successfully finished
+2026-11-23 21:08:14,981 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper remote get-url origin) successfully finished
+2026-11-23 21:08:16,414 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper fetch origin --prune --progress) successfully finished
+2026-11-23 21:08:16,440 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper merge-base --is-ancestor HEAD origin/master) successfully finished
+2026-11-23 21:08:16,464 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper rev-parse HEAD) successfully finished
+2026-11-23 21:08:16,681 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper describe --always --tags --long --dirty --abbrev=8) successfully finished
+2026-11-23 21:08:16,705 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper rev-parse origin/master) successfully finished
+2026-11-23 21:08:16,888 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper describe origin/master --always --tags --long --abbrev=8) successfully finished
+2026-11-23 21:08:16,914 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper rev-list HEAD..f7e0207c4e82c1961476874aad070b1dfc76667e --count) successfully finished
+2026-11-23 21:08:16,940 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper log 29d4ec2d6d840ee839333306003a400da186d41d..origin/master --format="sha:%H%x1Dauthor:%an%x1Ddate:%ct%x1Dsubject:%s%x1Dmessage:%b%x1E" --max-count=100) successfully finished
+2026-11-23 21:08:17,178 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/klipper for-each-ref --count=100 --sort='-creatordate' --contains=HEAD --merged=origin/master --format='%(if)%(*objecttype)%(then)%(*objecttype) %(*objectname)%(else)%(objecttype) %(objectname)%(end) %(refname)' 'refs/tags') successfully finished
+2026-11-23 21:08:17,180 [git_deploy.py:log_repo_info()] - Git Repo klipper Detected:
+Owner: Klipper3d
+Repository Name: klipper
+Path: /home/biqu/klipper
+Remote: origin
+Branch: master
+Remote URL: https://github.com/Klipper3d/klipper
+Recovery URL: https://github.com/Klipper3d/klipper
+Current Commit SHA: 29d4ec2d6d840ee839333306003a400da186d41d
+Upstream Commit SHA: f7e0207c4e82c1961476874aad070b1dfc76667e
+Current Version: v0.13.0-827-g29d4ec2d
+Upstream Version: v0.14.0-8-gf7e0207c
+Rollback Commit: ee2c6fb6b00b2b5d097ef70d0868df7d74943b51
+Rollback Branch: master
+Rollback Version: v0.13.0-816-gee2c6fb6
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 11
+Diverged: False
+Pinned Commit: None
+Repo Warnings:
+  Repo has untracked source files: ['klippy/extras/gcode_shell_command.py', 'klippy/extras/probe_pressure.py', 'klippy/extras/z_offset_calibration.py']
+2026-11-23 21:08:17,180 [base_deploy.py:log_info()] - Git Repo klipper: Channel: dev
+2026-11-23 21:08:17,181 [base_deploy.py:log_info()] - Git Repo klipper: Validity check for git repo passed
+2026-11-23 21:08:17,236 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse status --porcelain -b) successfully finished
+2026-11-23 21:08:17,260 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse branch --list --no-color) successfully finished
+2026-11-23 21:08:17,306 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse remote get-url origin) successfully finished
+2026-11-23 21:08:18,206 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse fetch origin --prune --progress) successfully finished
+2026-11-23 21:08:18,235 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse merge-base --is-ancestor HEAD origin/main) successfully finished
+2026-11-23 21:08:18,260 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse rev-parse HEAD) successfully finished
+2026-11-23 21:08:18,295 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse describe --always --tags --long --dirty --abbrev=8) successfully finished
+2026-11-23 21:08:18,322 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse rev-parse origin/main) successfully finished
+2026-11-23 21:08:18,355 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse describe origin/main --always --tags --long --abbrev=8) successfully finished
+2026-11-23 21:08:18,403 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/moonraker-timelapse rev-list HEAD..c7fff11e542b95e0e15b8bb1443cea8159ac0274 --count) successfully finished
+2026-11-23 21:08:18,406 [git_deploy.py:log_repo_info()] - Git Repo timelapse Detected:
+Owner: mainsail-crew
+Repository Name: moonraker-timelapse
+Path: /home/biqu/moonraker-timelapse
+Remote: origin
+Branch: main
+Remote URL: https://github.com/mainsail-crew/moonraker-timelapse.git
+Recovery URL: https://github.com/mainsail-crew/moonraker-timelapse.git
+Current Commit SHA: c7fff11e542b95e0e15b8bb1443cea8159ac0274
+Upstream Commit SHA: c7fff11e542b95e0e15b8bb1443cea8159ac0274
+Current Version: v0.0.1-143-gc7fff11e
+Upstream Version: v0.0.1-143-gc7fff11e
+Rollback Commit: c7fff11e542b95e0e15b8bb1443cea8159ac0274
+Rollback Branch: main
+Rollback Version: v0.0.1-143-gc7fff11e
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2026-11-23 21:08:18,406 [base_deploy.py:log_info()] - Git Repo timelapse: Channel: dev
+2026-11-23 21:08:18,407 [base_deploy.py:log_info()] - Git Repo timelapse: Validity check for git repo passed
+2026-11-23 21:08:18,790 [base_deploy.py:log_info()] - Web Client mainsail: Detected
+Repo: mainsail-crew/mainsail
+Channel: stable
+Path: /home/biqu/mainsail
+Local Version: v2.19.0
+Remote Version: v2.19.0
+Valid: True
+Fallback Detected: False
+Pre-release: False
+Download Url: https://github.com/mainsail-crew/mainsail/releases/download/v2.19.0/mainsail.zip
+Download Size: 3137812
+Content Type: application/zip
+Rollback Version: v2.18.2
+Rollback Repo: mainsail-crew/mainsail
+2026-11-23 21:08:18,835 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config status --porcelain -b) successfully finished
+2026-11-23 21:08:18,862 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config branch --list --no-color) successfully finished
+2026-11-23 21:08:18,912 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config remote get-url origin) successfully finished
+2026-11-23 21:08:19,084 [klippy_connection.py:_request_initial_subscriptions()] - Webhooks Subscribed
+2026-11-23 21:08:19,088 [klippy_connection.py:_request_initial_subscriptions()] - GCode Output Subscribed
+2026-11-23 21:08:19,334 [job_state.py:_handle_started()] - Job state initialized: standby
+2026-11-23 21:08:19,611 [klippy_connection.py:_check_ready()] - Klippy ready
+2026-11-23 21:08:19,833 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config fetch origin --prune --progress) successfully finished
+2026-11-23 21:08:19,871 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config merge-base --is-ancestor HEAD origin/master) successfully finished
+2026-11-23 21:08:19,894 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config rev-parse HEAD) successfully finished
+2026-11-23 21:08:19,920 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config describe --always --tags --long --dirty --abbrev=8) successfully finished
+2026-11-23 21:08:19,944 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config rev-parse origin/master) successfully finished
+2026-11-23 21:08:19,969 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config describe origin/master --always --tags --long --abbrev=8) successfully finished
+2026-11-23 21:08:19,994 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/mainsail-config rev-list HEAD..ff3869a621db17ce3ef660adbbd3fa321995ac42 --count) successfully finished
+2026-11-23 21:08:19,996 [git_deploy.py:log_repo_info()] - Git Repo mainsail-config Detected:
+Owner: mainsail-crew
+Repository Name: mainsail-config
+Path: /home/biqu/mainsail-config
+Remote: origin
+Branch: master
+Remote URL: https://github.com/mainsail-crew/mainsail-config.git
+Recovery URL: https://github.com/mainsail-crew/mainsail-config.git
+Current Commit SHA: ff3869a621db17ce3ef660adbbd3fa321995ac42
+Upstream Commit SHA: ff3869a621db17ce3ef660adbbd3fa321995ac42
+Current Version: v1.2.1-1-gff3869a6
+Upstream Version: v1.2.1-1-gff3869a6
+Rollback Commit: ff3869a621db17ce3ef660adbbd3fa321995ac42
+Rollback Branch: master
+Rollback Version: v1.2.1-1-gff3869a6
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2026-11-23 21:08:19,997 [base_deploy.py:log_info()] - Git Repo mainsail-config: Channel: dev
+2026-11-23 21:08:19,997 [base_deploy.py:log_info()] - Git Repo mainsail-config: Validity check for git repo passed
+2026-11-23 21:08:20,100 [data_store.py:_init_sensors()] - Configuring available sensors: ['heater_bed', 'temperature_sensor mcu_temp', 'temperature_sensor Host_temp', 'temperature_sensor Toolhead_Temp', 'temperature_fan CPUfan', 'extruder']
+2026-11-23 21:08:20,396 [base_deploy.py:log_info()] - Web Client fluidd: Detected
+Repo: fluidd-core/fluidd
+Channel: stable
+Path: /home/biqu/fluidd
+Local Version: v1.38.0
+Remote Version: v1.38.1
+Valid: True
+Fallback Detected: False
+Pre-release: False
+Download Url: https://github.com/fluidd-core/fluidd/releases/download/v1.38.1/fluidd.zip
+Download Size: 4425434
+Content Type: application/zip
+Rollback Version: v1.37.7
+Rollback Repo: fluidd-core/fluidd
+2026-11-23 21:08:20,466 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest status --porcelain -b) successfully finished
+2026-11-23 21:08:20,490 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest branch --list --no-color) successfully finished
+2026-11-23 21:08:20,535 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest remote get-url origin) successfully finished
+2026-11-23 21:08:21,390 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest fetch origin --prune --progress) successfully finished
+2026-11-23 21:08:21,414 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest merge-base --is-ancestor HEAD origin/v5) successfully finished
+2026-11-23 21:08:21,437 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest rev-parse HEAD) successfully finished
+2026-11-23 21:08:21,470 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest describe --always --tags --long --dirty --abbrev=8) successfully finished
+2026-11-23 21:08:21,494 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest rev-parse origin/v5) successfully finished
+2026-11-23 21:08:21,525 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest describe origin/v5 --always --tags --long --abbrev=8) successfully finished
+2026-11-23 21:08:21,550 [shell_command.py:_check_proc_success()] - Command (git -C /home/biqu/crowsnest rev-list HEAD..13d772b1ebd43bc872b5a676c2391d181634ae6d --count) successfully finished
+2026-11-23 21:08:21,552 [git_deploy.py:log_repo_info()] - Git Repo crowsnest Detected:
+Owner: mainsail-crew
+Repository Name: crowsnest
+Path: /home/biqu/crowsnest
+Remote: origin
+Branch: v5
+Remote URL: https://github.com/mainsail-crew/crowsnest.git
+Recovery URL: https://github.com/mainsail-crew/crowsnest.git
+Current Commit SHA: 13d772b1ebd43bc872b5a676c2391d181634ae6d
+Upstream Commit SHA: 13d772b1ebd43bc872b5a676c2391d181634ae6d
+Current Version: v5.0.12-3-g13d772b1
+Upstream Version: v5.0.12-3-g13d772b1
+Rollback Commit: 436042452f564f3d737e3b980a213f849a8a0562
+Rollback Branch: v5
+Rollback Version: v5.0.12-0-g43604245
+Is Dirty: False
+Is Detached: False
+Is Shallow: False
+Commits Behind Count: 0
+Diverged: False
+Pinned Commit: None
+2026-11-23 21:08:21,552 [base_deploy.py:log_info()] - Git Repo crowsnest: Channel: dev
+2026-11-23 21:08:21,553 [base_deploy.py:log_info()] - Git Repo crowsnest: Validity check for git repo passed

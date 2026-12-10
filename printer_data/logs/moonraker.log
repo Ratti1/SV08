@@ -203,3 +203,12 @@ Content-Type: multipart/form-data; boundary=------------------------127987390f0d
 2026-12-10 15:13:16,548 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Cube_PLA_0.2_1m2s.gcode
 2026-12-10 15:13:16,590 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 790.17ms
 2026-12-10 15:13:16,805 [job_state.py:_send_job_event()] - Job Started: Cube_PLA_0.2_1m2s.gcode
+2026-12-10 15:18:46,423 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------9b832ffe94e15e03
+2026-12-10 15:18:47,121 [application.py:post()] - Processing Uploaded File: Body1-10eebeb12250dd4e_PLA_0.2_12m37s.gcode
+2026-12-10 15:18:47,790 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-12-10 15:18:48,019 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-uixkrojf.json) successfully finished
+2026-12-10 15:18:48,024 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Body1-10eebeb12250dd4e_PLA_0.2_12m37s.gcode
+2026-12-10 15:18:48,068 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1652.40ms
+2026-12-10 15:18:48,105 [job_state.py:_send_job_event()] - Job Started: Body1-10eebeb12250dd4e_PLA_0.2_12m37s.gcode

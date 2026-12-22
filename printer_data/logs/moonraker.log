@@ -207,3 +207,13 @@ Content-Type: multipart/form-data; boundary=------------------------8b67ae42be76
 2026-12-22 16:22:38,477 [websockets.py:open()] - Websocket Opened: ID: 281473370378144, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15 BBL-Slicer/v01.10.01.50 (dark) BBL-Language/en, Host Name: 192.168.1.46
 2026-12-22 16:22:38,509 [websockets.py:_handle_identify()] - Websocket 281473370378144 Client Identified - Name: mainsail, Version: 2.19.0, Type: web
 2026-12-22 16:22:43,992 [klippy_apis.py:pause_print()] - Requesting job pause...
+2026-12-22 16:23:40,758 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-12-22 16:23:57,164 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------7b2c24a9d0de0655
+2026-12-22 16:23:57,752 [application.py:post()] - Processing Uploaded File: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+2026-12-22 16:23:58,347 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-12-22 16:23:58,586 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-mj6xiy1d.json) successfully finished
+2026-12-22 16:23:58,590 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+2026-12-22 16:23:58,639 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1477.60ms
+2026-12-22 16:23:58,792 [job_state.py:_send_job_event()] - Job Started: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode

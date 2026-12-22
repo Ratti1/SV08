@@ -230,3 +230,24 @@ Content-Type: multipart/form-data; boundary=------------------------7b2c24a9d0de
 2026-12-22 16:55:30,786 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
 2026-12-22 16:55:30,881 [job_state.py:_send_job_event()] - Job Started: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
 2026-12-22 16:57:10,280 [klippy_apis.py:pause_print()] - Requesting job pause...
+2026-12-22 16:59:03,644 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------fbb2e469bb579bef
+2026-12-22 16:59:03,898 [application.py:post()] - Processing Uploaded File: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+2026-12-22 16:59:03,909 [web.py:log_exception()] - 403 POST /api/files/local (192.168.1.77): File is loaded, upload not permitted
+2026-12-22 16:59:03,936 [application.py:log_request()] - 403 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 296.30ms
+2026-12-22 16:59:07,818 [klippy_apis.py:cancel_print()] - Requesting job cancel...
+2026-12-22 16:59:12,368 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------6daf4de95d18aa37
+2026-12-22 16:59:12,635 [application.py:post()] - Processing Uploaded File: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+2026-12-22 16:59:13,466 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-12-22 16:59:13,714 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-sbhmxozb.json) successfully finished
+2026-12-22 16:59:13,720 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+2026-12-22 16:59:13,722 [file_manager.py:_check_action()] - 
+Inotify action mismatch:
+Expected action: create_file, Inotify action: modify_file
+Requested path: /home/biqu/printer_data/gcodes/Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+Inotify path: /home/biqu/printer_data/gcodes/Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode
+Is move/copy: False
+2026-12-22 16:59:13,774 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 1408.34ms
+2026-12-22 16:59:13,835 [job_state.py:_send_job_event()] - Job Started: Body1-57f8d9e07a44d295_PLA_0.2_5m30s.gcode

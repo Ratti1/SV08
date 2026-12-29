@@ -194,3 +194,13 @@ Git Repo mainsail-config: No warnings detected
 Git Repo crowsnest: No warnings detected
 Klipper Version: v0.13.0-827-g29d4ec2d-dirty
 2026-12-29 10:01:02,673 [authorization.py:_prune_conn_handler()] - Trusted Connection Expired, IP: 192.168.1.77
+2026-12-29 13:30:40,321 [authorization.py:_check_trusted_connection()] - Trusted Connection Detected, IP: 192.168.1.77
+2026-12-29 13:30:40,418 [application.py:prepare()] - Upload Request Received from 192.168.1.77
+Content-Type: multipart/form-data; boundary=------------------------34a0ef375d6073de
+2026-12-29 13:30:40,684 [application.py:post()] - Processing Uploaded File: Body1-06145921be2e773b_PLA_0.2_35m4s.gcode
+2026-12-29 13:30:44,246 [shell_command.py:pipe_data_received()] - INFO:metadata:Processor preprocess_cancellation is disabled
+
+2026-12-29 13:30:44,532 [shell_command.py:_check_proc_success()] - Command (/home/biqu/moonraker-env/bin/python /home/biqu/moonraker/moonraker/components/file_manager/metadata.py -c /tmp/metacfg-9ut092dp.json) successfully finished
+2026-12-29 13:30:44,555 [klippy_apis.py:start_print()] - Requesting Job Start, filename = Body1-06145921be2e773b_PLA_0.2_35m4s.gcode
+2026-12-29 13:30:44,635 [application.py:log_request()] - 201 POST /api/files/local (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 4221.87ms
+2026-12-29 13:30:44,856 [job_state.py:_send_job_event()] - Job Started: Body1-06145921be2e773b_PLA_0.2_35m4s.gcode

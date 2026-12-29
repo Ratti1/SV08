@@ -241,3 +241,20 @@ CPU Temperature: 69.803
 2026-12-29 13:37:02,822 [application.py:log_request()] - 101 GET /websocket (192.168.1.77 via 127.0.0.1) [_TRUSTED_USER_] 57.21ms
 2026-12-29 13:37:02,826 [websockets.py:open()] - Websocket Opened: ID: 281472974670672, Proxied: True, User Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15 BBL-Slicer/v01.10.01.50 (dark) BBL-Language/en, Host Name: 192.168.1.46
 2026-12-29 13:37:02,856 [websockets.py:_handle_identify()] - Websocket 281472974670672 Client Identified - Name: mainsail, Version: 2.19.0, Type: web
+2026-12-29 13:38:21,385 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-12-29 13:38:22,912 [klippy_connection.py:_do_connect()] - Klippy Connection Established
+2026-12-29 13:38:28,321 [klippy_connection.py:close()] - Error closing Klippy Unix Socket
+Traceback (most recent call last):
+  File "/home/biqu/moonraker/moonraker/components/klippy_connection.py", line 805, in close
+    await self.writer.wait_closed()
+  File "/usr/lib/python3.9/asyncio/streams.py", line 359, in wait_closed
+    await self._protocol._get_close_waiter(self)
+  File "/home/biqu/moonraker/moonraker/components/klippy_connection.py", line 191, in _read_stream
+    data = await reader.readuntil(b'\x03')
+  File "/usr/lib/python3.9/asyncio/streams.py", line 632, in readuntil
+    await self._wait_for_data('readuntil')
+  File "/usr/lib/python3.9/asyncio/streams.py", line 517, in _wait_for_data
+    await self._waiter
+ConnectionResetError: [Errno 104] Connection reset by peer
+2026-12-29 13:38:28,322 [klippy_connection.py:_on_connection_closed()] - Klippy Connection Removed
+2026-12-29 13:38:29,585 [klippy_connection.py:_do_connect()] - Klippy Connection Established
